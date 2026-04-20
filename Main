@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GamePulse - Gaming News</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      color: #38bdf8;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #94a3b8;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #38bdf8; }
+    .container {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+    .card-content p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    .admin {
+      margin: 30px;
+      padding: 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+    }
+    .admin input, .admin textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    .admin button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GamePulse</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">News</a>
+    <a href="#">Community</a>
+    <a href="#">Upcoming</a>
+  </nav>
+</header>
+
+<section class="admin">
+  <h2>Add News (Admin)</h2>
+  <input type="text" id="title" placeholder="News Title">
+  <input type="text" id="image" placeholder="Image URL">
+  <textarea id="desc" placeholder="Description"></textarea>
+  <button onclick="addNews()">Post News</button>
+</section>
+
+<section class="container" id="newsContainer">
+</section>
+
+<footer>
+  © 2026 GamePulse | Gaming News Website
+</footer>
+
+<script>
+  function addNews() {
+    const title = document.getElementById('title').value;
+    const image = document.getElementById('image').value;
+    const desc = document.getElementById('desc').value;
+
+    if (!title || !image || !desc) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    const container = document.getElementById('newsContainer');
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <img src="${image}" alt="news">
+      <div class="card-content">
+        <h2>${title}</h2>
+        <p>${desc}</p>
+      </div>
+    `;
+
+    container.prepend(card);
+
+    document.getElementById('title').value = '';
+    document.getElementById('image').value = '';
+    document.getElementById('desc').value = '';
+  }
+</script>
+
+</body>
+</html>
